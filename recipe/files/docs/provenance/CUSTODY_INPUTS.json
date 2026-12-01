@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "seaweedfs",
   "repo": "https://github.com/seaweedfs/seaweedfs",
-  "ref": "4.55",
-  "commit": "a98c9e27185cf1003eca095761a39973c60734db",
+  "ref": "4.56",
+  "commit": "604d3910123912cf3e0e4208b0bd38f117373fa7",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,

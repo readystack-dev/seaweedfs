@@ -17,7 +17,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1241,
+  "chain_id": 1322,
   "dep_bumps": [
     {
       "module": "github.com/rclone/rclone",
@@ -57,13 +57,13 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0",
-      "ref": "golang:1.26.11-bookworm",
+      "digest": "sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea",
+      "ref": "golang:1.27.4-bookworm",
       "role": "builder"
     },
     {
-      "digest": "sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0",
-      "ref": "golang:1.26.11-bookworm",
+      "digest": "sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea",
+      "ref": "golang:1.27.4-bookworm",
       "role": "offline_builder"
     },
     {
@@ -89,17 +89,17 @@
       "GOFLAGS": "-mod=mod",
       "GOTOOLCHAIN": "local"
     },
-    "builder_image": "golang:1.26.11-bookworm",
-    "commit": "a98c9e27185cf1003eca095761a39973c60734db",
-    "commit_epoch": 1795402865,
+    "builder_image": "golang:1.27.4-bookworm",
+    "commit": "604d3910123912cf3e0e4208b0bd38f117373fa7",
+    "commit_epoch": 1796006997,
     "go_module_root": "github.com/seaweedfs/seaweedfs",
     "go_version_required": "1.25",
     "multi_module": false,
-    "ref": "4.55",
+    "ref": "4.56",
     "repo": "https://github.com/seaweedfs/seaweedfs",
-    "source_date_epoch": 1795577259,
+    "source_date_epoch": 1796149430,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 4.55-CE-ubuntu24.04-r1 was cut (2026-11-25T03:27:39Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit a98c9e27185c, dated 2026-11-23T03:01:05Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 4.56-CE-ubuntu24.04-r1 was cut (2026-12-01T18:23:50Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 604d39101239, dated 2026-11-30T02:49:57Z (source.commit_epoch)."
   },
-  "version": "4.55"
+  "version": "4.56"
 }

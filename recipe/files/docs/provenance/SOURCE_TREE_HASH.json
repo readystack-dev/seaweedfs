@@ -2,8 +2,8 @@
   "schema": "kitforge.source_tree_hash.v1",
   "slug": "seaweedfs",
   "repo": "https://github.com/seaweedfs/seaweedfs",
-  "ref": "4.55",
-  "commit": "a98c9e27185cf1003eca095761a39973c60734db",
-  "tree_listing_sha256": "75b8121e89576c88cc9a39cb681f656b567968282b0182a0e48e4628bb1d0e2a",
-  "file_count": 4882
+  "ref": "4.56",
+  "commit": "604d3910123912cf3e0e4208b0bd38f117373fa7",
+  "tree_listing_sha256": "986897377b9cb0b629159d669c949f65e592fb6b0d1dc73fe7cda71c92b4cc1f",
+  "file_count": 5177
 }
