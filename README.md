@@ -23,9 +23,9 @@ Single container, single static Go binary (weed, CGO-free), foreground `weed ser
 
 Teams who need to store very large numbers of files, for applications, backups or analytics, on their own servers.
 
-SeaweedFS is a simple, highly scalable distributed storage system. One server program offers an object store, a POSIX file system and table storage over the same data, and capacity grows by adding volume servers.
+SeaweedFS is a simple, highly scalable distributed storage system. In this image one server program provides the S3 object store; the Iceberg table catalog and Lance namespace server are disabled and the filer listens only on the container's loopback interface, and capacity is the free space on the `/data` volume.
 
-A typical use: A photo-sharing service stores huge numbers of small images that a single file server can no longer handle. SeaweedFS packs them into volumes spread across servers, reads each one with a single disk read, and grows by starting another volume server when space runs low.
+A typical use: A photo-sharing service stores huge numbers of small images that a single file server can no longer handle. SeaweedFS packs them into volumes, reads each one with a single disk read, and this single-node image uses the free space on the `/data` volume (about one 1 GiB volume slot per free GiB).
 
 From the upstream project's own description: https://github.com/seaweedfs/seaweedfs.
 
