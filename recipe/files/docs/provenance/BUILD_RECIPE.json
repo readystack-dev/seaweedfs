@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "seaweedfs",
-  "image": "readystack/seaweedfs:4.56-CE-ubuntu24.04-r2",
+  "image": "readystack/seaweedfs:4.56-CE-ubuntu24.04-r3",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/seaweedfs/seaweedfs",
@@ -15,8 +15,8 @@
       "GOTOOLCHAIN": "local"
     },
     "_build_note": "SINGLE Go module (go.mod at root = github.com/seaweedfs/seaweedfs) whose `weed` main package lives in the weed/ SUBDIR -> main_pkg is the package path ./weed built from the module root (go build ./weed). NO codegen for the offline build: the protobuf .pb.go AND the templ-generated *_templ.go (Admin UI) are COMMITTED in-tree (.gitignore ignores neither), so protoc/templ are NOT needed. DO NOT run the Makefile admin-generate/install-templ targets \u2014 they fetch github.com/a-h/templ over the network (breaks --network=none); build the weed package directly. a-h/templ is a normal go.mod require (the committed _templ.go imports it at runtime) and vendors cleanly. CGO off -> fully static binary.",
-    "source_date_epoch": 1796194292,
-    "source_date_epoch_provenance": "the time release 4.56-CE-ubuntu24.04-r2 was cut (2026-12-02T06:51:32Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 604d39101239, dated 2026-11-30T02:49:57Z (source.commit_epoch).",
+    "source_date_epoch": 1796332982,
+    "source_date_epoch_provenance": "the time release 4.56-CE-ubuntu24.04-r3 was cut (2026-12-03T21:23:02Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 604d39101239, dated 2026-11-30T02:49:57Z (source.commit_epoch).",
     "commit": "604d3910123912cf3e0e4208b0bd38f117373fa7",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1796006997

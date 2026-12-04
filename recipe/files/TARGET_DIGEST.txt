@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:5e1ae25995e44afd88870bf096f006cb791b5f9c5d010c733c844c3048370703
-config_digest=sha256:d040f2cd83bc23ed1b29bc2d26eb57f0f45b6b3c2d43bae15e85fd0f951394d6
-tag=readystack/seaweedfs:4.56-CE-ubuntu24.04-r2
+image_manifest_digest=sha256:bf4c97072839801d937f1907b9189addcaf37e485c92aa67942aa89f5e441b4e
+config_digest=sha256:91da4d3892210cff499c5e11242c8f543407cea9edfca1b2c637a1a8f8282478
+tag=readystack/seaweedfs:4.56-CE-ubuntu24.04-r3
 probe_port=8333
 probe_path=/healthz
 probe_timeout=180

@@ -1,4 +1,16 @@
 {
+  "apt_refresh": [
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "libssl3t64",
+      "reason": "USN-9466-1: libssl3t64 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "openssl",
+      "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
+    }
+  ],
   "binaries_from_source": [
     {
       "build_flags": [
@@ -17,7 +29,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1354,
+  "chain_id": 1441,
   "dep_bumps": [
     {
       "module": "github.com/rclone/rclone",
@@ -97,9 +109,9 @@
     "multi_module": false,
     "ref": "4.56",
     "repo": "https://github.com/seaweedfs/seaweedfs",
-    "source_date_epoch": 1796194292,
+    "source_date_epoch": 1796332982,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 4.56-CE-ubuntu24.04-r2 was cut (2026-12-02T06:51:32Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 604d39101239, dated 2026-11-30T02:49:57Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 4.56-CE-ubuntu24.04-r3 was cut (2026-12-03T21:23:02Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 604d39101239, dated 2026-11-30T02:49:57Z (source.commit_epoch)."
   },
   "version": "4.56"
 }
