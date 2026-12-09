@@ -1,21 +1,21 @@
 # GENERATED L-009 hermetic build (--network=none, SBOM+SLSA-attestation-producing).
 # Pinned bases from BASE_IMAGE_DIGESTS.lock; vendored Go tree + debs from Dockerfile.vendor.
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS build_weed
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_weed
 COPY vendored/seaweedfs-src/ /src/
 WORKDIR /src/
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796332982
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796793878
 RUN go build -trimpath -ldflags='-s -w -extldflags -static -X github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=4.56' -o /weed ./weed && /weed version && \
     { readelf -lW /weed | sed -n 's/.*Requesting program interpreter: \(.*\)]$/\1/p'; readelf -dW /weed | sed -n 's/.*Shared library: \[\(.*\)\]$/\1/p'; } > /weed.needs
 # rs-probe: the HEALTHCHECK helper (standard library only, from the kit's rs-probe.go)
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS build_rs_probe
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_rs_probe
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796332982
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796793878
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796332982
+ARG SOURCE_DATE_EPOCH=1796793878
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'seaweedfs:x:999:999::/data:/bin/sh\n' >> /rootfs/etc/passwd && printf 'seaweedfs:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/data /rootfs/etc/seaweedfs && chown -R 999:999 /rootfs/data /rootfs/etc/seaweedfs
@@ -36,11 +36,11 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796332982
+ARG SOURCE_DATE_EPOCH=1796793878
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 LABEL org.opencontainers.image.title="SeaweedFS"
-LABEL org.opencontainers.image.version="4.56-CE-ubuntu24.04-r3"
+LABEL org.opencontainers.image.version="4.56-CE-ubuntu24.04-r4"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/seaweedfs"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"

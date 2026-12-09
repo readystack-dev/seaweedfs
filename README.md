@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fseaweedfs-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/seaweedfs) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/seaweedfs)](https://hub.docker.com/r/readystack/seaweedfs) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/seaweedfs) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fseaweedfs-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/seaweedfs) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/seaweedfs)](https://hub.docker.com/r/readystack/seaweedfs)
 
 # SeaweedFS: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/seaweedfs:4.56-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/seaweedfs:4.56-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [4.56-CE-ubuntu24.04-r3](https://github.com/readystack-dev/seaweedfs/releases/tag/4.56-CE-ubuntu24.04-r3)
-- Image: [`docker.io/readystack/seaweedfs:4.56-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/seaweedfs/tags), manifest digest `sha256:bf4c97072839801d937f1907b9189addcaf37e485c92aa67942aa89f5e441b4e`
+- Release: [4.56-CE-ubuntu24.04-r4](https://github.com/readystack-dev/seaweedfs/releases/tag/4.56-CE-ubuntu24.04-r4)
+- Image: [`docker.io/readystack/seaweedfs:4.56-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/seaweedfs/tags), manifest digest `sha256:9890e7e17492c091bcaa34ffc1f655a147c06e9d6d539a561c09c545c332ab2f`
 - Product page: https://readystack.dev/products/seaweedfs
-- Source and build recipe: https://readystack.dev/products/seaweedfs/recipe
-- Build trail: https://readystack.dev/products/seaweedfs/trail/4.56-CE-ubuntu24.04-r3
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=seaweedfs
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A photo-sharing service stores huge numbers of small images that 
 
 From the upstream project's own description: https://github.com/seaweedfs/seaweedfs.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-04 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 11 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`seaweedfs`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-04; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/seaweedfs.
-
 SeaweedFS is distributed under its upstream licence (Apache-2.0); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [4.56-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/seaweedfs/releases/tag/4.56-CE-ubuntu24.04-r3): `ReadyStack-seaweedfs-4.56-CE-ubuntu24.04-r3.tar.gz` (657.2 MB), SHA-256 `a5e4c9e9f88d4400587ebe7b95c75426ef7d8359b103c626c4d61f7bddca82db`.
+From the [4.56-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/seaweedfs/releases/tag/4.56-CE-ubuntu24.04-r4): `ReadyStack-seaweedfs-4.56-CE-ubuntu24.04-r4.tar.gz` (657.4 MB), SHA-256 `a729c4cdbd97e5f96dfffd61f7307fadb58f72aed6b1c679b4839febc1d1312f`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-seaweedfs-4.56-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-seaweedfs-4.56-CE-ubuntu24.04-r3.rebuild.json
+  --bundle ReadyStack-seaweedfs-4.56-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-seaweedfs-4.56-CE-ubuntu24.04-r4.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-seaweedfs-4.56-CE-ubuntu24.04-r3.tar.gz
-cd 4.56-CE-ubuntu24.04-r3
+tar -xpzf ReadyStack-seaweedfs-4.56-CE-ubuntu24.04-r4.tar.gz
+cd 4.56-CE-ubuntu24.04-r4
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-seaweedfs-4.56-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-seaweedfs-4.56-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
