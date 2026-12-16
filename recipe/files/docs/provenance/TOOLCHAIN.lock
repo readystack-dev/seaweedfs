@@ -14,6 +14,11 @@
       "min_version": "2.39-0ubuntu8.13",
       "package": "libc6",
       "reason": "UBUNTU-CVE-2026-136270: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
+    },
+    {
+      "min_version": "1.35+dfsg-3ubuntu0.5",
+      "package": "tar",
+      "reason": "CVE-2026-18477, CVE-2026-18508: tar 1.35+dfsg-3ubuntu0.4 -> 1.35+dfsg-3ubuntu0.5"
     }
   ],
   "binaries_from_source": [
@@ -34,7 +39,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1540,
+  "chain_id": 1643,
   "dep_bumps": [
     {
       "module": "github.com/rclone/rclone",
@@ -52,8 +57,8 @@
     },
     {
       "module": "golang.org/x/net",
-      "to": "v0.62.0",
-      "why": "CVE-2026-78661 (HIGH): golang.org/x/net 0.61.0, the version seaweedfs 4.52's go.mod requires, is in the vulnerable range (< 0.62.0); fixed in 0.62.0. Found by the verdict of chain 813 (Docker Scout CLI, 2026-11-05). This entry was the fleet-wide v0.60.0 floor of 2026-10-10 (Go 1.26.9 companion), which 4.52's own requirement already cleared."
+      "to": "v0.64.0",
+      "why": "GO-2026-7051, GO-2026-7052: golang.org/x/net v0.62.0 -> 0.64.0 (was v0.62.0)"
     },
     {
       "module": "github.com/klauspost/compress",
@@ -84,7 +89,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -114,9 +119,9 @@
     "multi_module": false,
     "ref": "4.56",
     "repo": "https://github.com/seaweedfs/seaweedfs",
-    "source_date_epoch": 1796793878,
+    "source_date_epoch": 1797405804,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 4.56-CE-ubuntu24.04-r4 was cut (2026-12-09T05:24:38Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 604d39101239, dated 2026-11-30T02:49:57Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 4.56-CE-ubuntu24.04-r5 was cut (2026-12-16T07:23:24Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 604d39101239, dated 2026-11-30T02:49:57Z (source.commit_epoch)."
   },
   "version": "4.56"
 }
