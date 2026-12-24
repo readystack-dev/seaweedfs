@@ -1,15 +1,15 @@
-# SeaweedFS 4.56 — ReadyStack release `4.56-CE-ubuntu24.04-r5`
+# SeaweedFS 4.56 — ReadyStack release `4.56-CE-ubuntu24.04-r6`
 
-Generated 2026-12-16 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
+Generated 2026-12-24 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
 
 ## Release
 
-- **Image:** `readystack/seaweedfs:4.56-CE-ubuntu24.04-r5` (linux/amd64). Index digest `sha256:c63901d8f442fc5cd5f4dd8da250de3f9edae5fed6ef15412497a634d496ae0b` [`docs/provenance/LOCKED_DIGEST.txt`].
-- **Image manifest digest:** `sha256:5969ad97538fe3ad5087428611afe4d8f9ed87ab0d3d63e25ed064bad50c2fbf` [`TARGET_DIGEST.txt`].
+- **Image:** `readystack/seaweedfs:4.56-CE-ubuntu24.04-r6` (linux/amd64). Index digest `sha256:44b1cea0751c82366d6966746db3a3792106b13e715261666e2c8fca3fd28055` [`docs/provenance/LOCKED_DIGEST.txt`].
+- **Image manifest digest:** `sha256:e921a8893c371074373ab3a387b3171667c2deced55d020dc2e1a483fc5d05d2` [`TARGET_DIGEST.txt`].
 - **Upstream:** SeaweedFS 4.56 built from source at `4.56` of https://github.com/seaweedfs/seaweedfs — upstream notes: https://github.com/seaweedfs/seaweedfs/releases/tag/4.56 [`docs/provenance/BUILD_RECIPE.json`].
 - **Base image:** none (`FROM scratch`): a chiselled Ubuntu 24.04 runtime, the files Canonical's chisel cut from Ubuntu's own packages (`vendored/chisel/slices.txt`, `vendored/chisel/packages.tsv`); runtime user `seaweedfs`.
 - **Build:** `source-rebuild-go`, compiled offline with `--network=none`.
-- **Supersedes:** ReadyStack release `4.56-CE-ubuntu24.04-r4`.
+- **Supersedes:** ReadyStack release `4.56-CE-ubuntu24.04-r5`.
 
 ## What changed in this release
 
@@ -21,18 +21,18 @@ Generated 2026-12-16 from this release's build records and strategy. Statements 
   - `github.com/klauspost/compress` at least `v1.18.7`: not raised, upstream already pins `v1.20.3` (shipped: `v1.20.3`)
   - `github.com/go-jose/go-jose/v4` at least `v4.1.6`: not raised, upstream already pins `v4.1.6` (shipped: `v4.1.6`)
   - `github.com/apache/thrift` at least `v0.25.0`: not raised, upstream already pins `v0.25.0` (shipped: `v0.25.0`)
-- SeaweedFS 4.56 is unchanged from the release this supersedes (4.56-CE-ubuntu24.04-r4); this release rebuilds it. Changes: golang.org/x/net moves from v0.62.0 to 0.64.0 (GO-2026-7051, GO-2026-7052). Settings, ports and data volumes are those of 4.56-CE-ubuntu24.04-r4: replace the container with this image on the same volumes.
+- SeaweedFS 4.56 is unchanged from the release this supersedes (4.56-CE-ubuntu24.04-r5); this release rebuilds it. Changes: libc6 moves from 2.39-0ubuntu8.13 to 2.39-0ubuntu8.14 (UBUNTU-CVE-2026-146837). Settings, ports and data volumes are those of 4.56-CE-ubuntu24.04-r5: replace the container with this image on the same volumes.
 
-## Security status at release (measured 2026-12-16)
+## Security status at release (measured 2026-12-24)
 
 - **Docker Scout:** 0 fixable critical/high vulnerabilities; runs as `seaweedfs` (non-root); SBOM + provenance attestations present (SPDX SBOM + SLSA v1) [`docs/provenance/SCOUT_VERDICT.json`].
 - **OSV cross-check:** no fixable critical/high vulnerability beyond Docker Scout's findings.
-- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/seaweedfs:4.56-CE-ubuntu24.04-r5` (signatures are recorded in the public Sigstore transparency log).
+- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/seaweedfs:4.56-CE-ubuntu24.04-r6` (signatures are recorded in the public Sigstore transparency log).
 - **ReadyStack release check at release:** passed (ReadyStack's own test, not a Docker Scout grade). Vulnerabilities are disclosed every day and the image never changes, so it is re-checked daily, beside Docker Scout's own dated grade, at https://readystack.dev/queue.
 
 ## Reproducibility
 
-Rebuilds offline from this archive to the identical image digest `sha256:5969ad97538fe3ad5087428611afe4d8f9ed87ab0d3d63e25ed064bad50c2fbf`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
+Rebuilds offline from this archive to the identical image digest `sha256:e921a8893c371074373ab3a387b3171667c2deced55d020dc2e1a483fc5d05d2`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
 
 ## Validation
 
@@ -41,18 +41,18 @@ Rebuilds offline from this archive to the identical image digest `sha256:5969ad9
 
 ## Known issues
 
-- None found (reviewed by held semantic review (Claude) on 2026-12-16).
+- None recorded.
 
 ## Defects fixed
 
-- 6 problems found before release and fixed before it shipped (6 by review); each is listed in `docs/defects/defects.json`.
+- 7 problems found before release and fixed before it shipped (7 by review); each is listed in `docs/defects/defects.json`.
 
 ## Verify this archive
 
 ```
 sha256sum -c CHECKSUMS.sha256
 ./BUILD_OFFLINE.sh && ./VERIFY_OFFLINE.sh --online
-cosign verify --key https://readystack.dev/keys/cosign.pub readystack/seaweedfs:4.56-CE-ubuntu24.04-r5
+cosign verify --key https://readystack.dev/keys/cosign.pub readystack/seaweedfs:4.56-CE-ubuntu24.04-r6
 ```
 
 ReadyStack records every signature in the public Sigstore transparency log (Rekor), so the command needs no extra flags.
